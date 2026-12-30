@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中学受験理科：見て答える星座スペシャル</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            min-height: 100vh;
+            color: #F8FAFC;
+        }
+        /* 星の瞬きアニメーション */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .star-twinkle {
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        /* ターゲット星の強調パルス */
+        @keyframes pulse-ring {
+            0% { r: 6; opacity: 0.9; stroke-width: 2; }
+            100% { r: 18; opacity: 0; stroke-width: 1; }
+        }
+        .target-pulse {
+            animation: pulse-ring 1.8s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+            fill: none;
+            stroke: #FDE047;
+        }
+        /* グラスモーフィズムカード */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- 背景の星空（JSで生成） -->
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- メインコンテナ -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col min-h-screen">
+        
+        <!-- ヘッダー -->
+        <header class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-2">
+                <span>✨ 中学受験 理科・星スペシャル対応</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-amber-200 via-yellow-100 to-sky-300 bg-clip-text text-transparent">
+                見て答える！星座＆一等星クイズ
+            </h1>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                星座の形（SVG）と星の色から、中学受験で覚えるべき18の星座と15の星をマスターしよう！
+            </p>
+        </header>
+
+        <!-- ナビゲーションタブ -->
+        <nav class="flex justify-center gap-2 mb-6">
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-indigo-600 text-white shadow-lg shadow-indigo-500/30">
+                🎯 クイズに挑戦
+            </button>
+            <button onclick="switchTab('diamond')" id="tab-diamond" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700">
+                💎 冬のダイヤモンド図解
+            </button>
+            <button onclick="switchTab('encyclopedia')" id="tab-encyclopedia" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700">
+                📖 星座・星 図鑑
+            </button>
+        </nav>
+
+        <!-- コンテンツエリア -->
+        <main class="flex-grow">
+
+            <!-- ================= クイズセクション ================= -->
+            <section id="section-quiz" class="space-y-4">
+                <!-- クイズスタート画面 -->
+                <div id="quiz-start" class="glass-panel rounded-2xl p-6 sm:p-8 text-center max-w-2xl mx-auto">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <svg class="w-9 h-9 text-yellow-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold mb-2">出題コースを選ぼう</h2>
+                    <p class="text-slate-300 text-sm mb-6">資料の星座イラストを再現した図を見て答える4択クイズです。</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <button onclick="startQuiz('all')" class="p-4 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-left transition-transform active:scale-95 shadow-lg">
+                            <div class="font-bold text-base">🌟 総合テスト（全10問）</div>
+                            <div class="text-xs text-indigo-100 mt-1">星座の形・星の名前・色・季節からランダム出題</div>
+                        </button>
+                        <button onclick="startQuiz('shape')" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left transition-transform active:scale-95">
+                            <div class="font-bold text-base text-amber-300">🔭 星座の形クイズ</div>
+                            <div class="text-xs text-slate-300 mt-1">「この星座は何座？」形を見分ける特訓</div>
+                        </button>
+                        <button onclick="startQuiz('star')" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left transition-transform active:scale-95">
+                            <div class="font-bold text-base text-sky-300">✨ 明るい星・色クイズ</div>
+                            <div class="text-xs text-slate-300 mt-1">光っている星の名前・色・等級を当てよう</div>
+                        </button>
+                        <button onclick="startQuiz('zodiac')" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left transition-transform active:scale-95">
+                            <div class="font-bold text-base text-rose-300">♈ 黄道12星座・季節</div>
+                            <div class="text-xs text-slate-300 mt-1">ふたご・おうし・おとめ・さそり・しし・いて座</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- クイズプレイ画面 -->
+                <div id="quiz-play" class="hidden glass-panel rounded-2xl p-4 sm:p-6 max-w-2xl mx-auto">
+                    <!-- 進捗バー -->
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                        <span id="quiz-progress-text" class="font-bold text-indigo-300">問題 1 / 10</span>
+                        <span id="quiz-score-text" class="font-bold text-amber-300">正解: 0</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <!-- 問題文 -->
+                    <h3 id="quiz-question" class="text-lg sm:text-xl font-bold mb-4 leading-snug text-center">
+                        この星座は何座ですか？
+                    </h3>
+
+                    <!-- 星座SVGキャンバス -->
+                    <div class="relative bg-[#070B19] rounded-2xl border border-slate-700/80 p-3 mb-5 shadow-inner flex items-center justify-center overflow-hidden">
+                        <div id="quiz-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300 border border-slate-600">
+                            季節：？
+                        </div>
+                        <svg id="quiz-svg" viewBox="0 0 240 200" class="w-full max-w-[320px] h-48 sm:h-56"></svg>
+                    </div>
+
+                    <!-- 選択肢 -->
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <!-- JSで生成 -->
+                    </div>
+
+                    <!-- 解説ボックス -->
+                    <div id="quiz-explanation" class="hidden rounded-xl p-4 mb-4 border">
+                        <div id="quiz-exp-title" class="font-bold text-base mb-1"></div>
+                        <p id="quiz-exp-body" class="text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 次へボタン -->
+                    <div class="flex justify-center">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/30 transition-all active:scale-95">
+                            次の問題へ →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- クイズ結果画面 -->
+                <div id="quiz-result" class="hidden glass-panel rounded-2xl p-6 sm:p-8 text-center max-w-2xl mx-auto">
+                    <div class="text-5xl mb-3" id="result-emoji">🏆</div>
+                    <h2 class="text-2xl font-bold mb-2">クイズ結果</h2>
+                    <div class="text-4xl font-extrabold my-4 bg-gradient-to-r from-amber-300 to-yellow-100 bg-clip-text text-transparent" id="result-score">
+                        8 / 10
+                    </div>
+                    <p id="result-message" class="text-slate-300 text-sm mb-6"></p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="showStartScreen()" class="px-6 py-3 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition-all">
+                            もう一度挑戦する
+                        </button>
+                        <button onclick="switchTab('encyclopedia')" class="px-6 py-3 rounded-xl font-bold bg-slate-700 hover:bg-slate-600 text-white transition-all">
+                            図鑑で復習する
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 冬のダイヤモンド図解セクション ================= -->
+            <section id="section-diamond" class="hidden">
+                <div class="glass-panel rounded-2xl p-4 sm:p-6">
+                    <div class="text-center mb-4">
+                        <h2 class="text-xl font-bold text-amber-200">💎 冬のダイヤモンド（冬の大六角）＆ 冬の大三角</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">星をタップ（クリック）すると、星座名・色・等級が確認できます。</p>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6 items-center">
+                        <!-- 冬のダイヤモンドSVG -->
+                        <div class="w-full lg:w-3/5 bg-[#070B19] rounded-2xl border border-slate-700 p-3 shadow-inner">
+                            <svg id="diamond-svg" viewBox="0 0 360 320" class="w-full h-auto max-h-[380px]">
+                                <!-- 冬のダイヤモンド（オレンジ線） -->
+                                <polygon points="180,35 285,115 245,220 120,275 65,165 90,85" fill="rgba(249,115,22,0.06)" stroke="#F97316" stroke-width="2" stroke-dasharray="4 3"/>
+                                <!-- 冬の大三角（緑線） -->
+                                <polygon points="175,145 65,165 120,275" fill="rgba(34,197,94,0.12)" stroke="#4ADE80" stroke-width="2.5"/>
+                                
+                                <!-- ラベル -->
+                                <text x="115" y="195" fill="#4ADE80" font-size="11" font-weight="bold" text-anchor="middle">冬の大三角</text>
+                                <text x="235" y="170" fill="#FB923C" font-size="11" font-weight="bold" text-anchor="middle">冬のダイヤモンド</text>
+
+                                <!-- 星々（クリックイベント付き） -->
+                                <!-- カペラ -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('capella')">
+                                    <circle cx="180" cy="35" r="14" fill="transparent"/>
+                                    <circle cx="180" cy="35" r="7" fill="#FDE047" filter="url(#glow)"/>
+                                    <text x="180" y="18" fill="#F8FAFC" font-size="11" font-weight="bold" text-anchor="middle">カペラ</text>
+                                    <text x="145" y="39" fill="#94A3B8" font-size="9" text-anchor="end">ぎょしゃ座</text>
+                                </g>
+                                <!-- ポルックス -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('pollux')">
+                                    <circle cx="90" cy="85" r="14" fill="transparent"/>
+                                    <circle cx="90" cy="85" r="7" fill="#FB923C" filter="url(#glow)"/>
+                                    <text x="72" y="80" fill="#F8FAFC" font-size="11" font-weight="bold" text-anchor="end">ポルックス</text>
+                                    <text x="72" y="93" fill="#94A3B8" font-size="9" text-anchor="end">ふたご座</text>
+                                </g>
+                                <!-- プロキオン -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('procyon')">
+                                    <circle cx="65" cy="165" r="14" fill="transparent"/>
+                                    <circle cx="65" cy="165" r="7" fill="#FEF08A" filter="url(#glow)"/>
+                                    <text x="48" y="164" fill="#F8FAFC" font-size="11" font-weight="bold" text-anchor="end">プロキオン</text>
+                                    <text x="48" y="177" fill="#94A3B8" font-size="9" text-anchor="end">こいぬ座</text>
+                                </g>
+                                <!-- シリウス -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('sirius')">
+                                    <circle cx="120" cy="275" r="14" fill="transparent"/>
+                                    <circle cx="120" cy="275" r="9" fill="#FFFFFF" filter="url(#glow)"/>
+                                    <text x="120" y="300" fill="#F8FAFC" font-size="12" font-weight="bold" text-anchor="middle">シリウス</text>
+                                    <text x="120" y="313" fill="#94A3B8" font-size="9" text-anchor="middle">おおいぬ座</text>
+                                </g>
+                                <!-- リゲル -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('rigel')">
+                                    <circle cx="245" cy="220" r="14" fill="transparent"/>
+                                    <circle cx="245" cy="220" r="8" fill="#7DD3FC" filter="url(#glow)"/>
+                                    <text x="262" y="224" fill="#F8FAFC" font-size="11" font-weight="bold">リゲル</text>
+                                    <text x="262" y="237" fill="#94A3B8" font-size="9">オリオン座</text>
+                                </g>
+                                <!-- アルデバラン -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('aldebaran')">
+                                    <circle cx="285" cy="115" r="14" fill="transparent"/>
+                                    <circle cx="285" cy="115" r="7" fill="#FB923C" filter="url(#glow)"/>
+                                    <text x="298" y="112" fill="#F8FAFC" font-size="11" font-weight="bold">アルデバラン</text>
+                                    <text x="298" y="125" fill="#94A3B8" font-size="9">おうし座</text>
+                                </g>
+                                <!-- ベテルギウス -->
+                                <g class="cursor-pointer group" onclick="selectDiamondStar('betelgeuse')">
+                                    <circle cx="175" cy="145" r="14" fill="transparent"/>
+                                    <circle cx="175" cy="145" r="8" fill="#EF4444" filter="url(#glow)"/>
+                                    <text x="175" y="128" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">ベテルギウス</text>
+                                    <text x="175" y="166" fill="#94A3B8" font-size="8" text-anchor="middle">※大六角には入らない</text>
+                                </g>
+
+                                <defs>
+                                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- 選択した星の詳細カード -->
+                        <div class="w-full lg:w-2/5 space-y-4">
+                            <div id="diamond-info" class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5">
+                                <div class="text-xs font-bold text-indigo-300 mb-1">図の星をタップしてください</div>
+                                <h3 class="text-2xl font-bold text-white mb-2">ベテルギウス</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                                        <span class="text-slate-400">星座</span>
+                                        <span class="font-bold">オリオン座</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                                        <span class="text-slate-400">色</span>
+                                        <span class="font-bold text-red-400">赤色</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                                        <span class="text-slate-400">等級</span>
+                                        <span class="font-bold">一等星</span>
+                                    </div>
+                                    <div class="pt-1 text-slate-300 text-xs leading-relaxed">
+                                        💡 <strong>受験ポイント：</strong>冬の大三角をつくる星ですが、「冬のダイヤモンド（冬の大六角）」の外周には含まれない引っ掛け問題で超頻出です！
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 星座・星 図鑑セクション ================= -->
+            <section id="section-encyclopedia" class="hidden space-y-4">
+                <!-- 季節フィルター -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="renderEncyclopedia('all')" class="enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white" data-season="all">すべて (18)</button>
+                    <button onclick="renderEncyclopedia('春')" class="enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-pink-300 border border-slate-700" data-season="春">春 (4)</button>
+                    <button onclick="renderEncyclopedia('夏')" class="enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-emerald-300 border border-slate-700" data-season="夏">夏 (5)</button>
+                    <button onclick="renderEncyclopedia('秋')" class="enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-300 border border-slate-700" data-season="秋">秋 (3)</button>
+                    <button onclick="renderEncyclopedia('冬')" class="enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-sky-300 border border-slate-700" data-season="冬">冬 (6)</button>
+                </div>
+
+                <!-- カード一覧 -->
+                <div id="encyclopedia-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JSで生成 -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- フッター -->
+        <footer class="mt-8 text-center text-xs text-slate-500 pb-4">
+            資料「星スペシャル（覚えるべき星座・星／星の形）」準拠 • 中学受験 理科
+        </footer>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. 星座マスターデータ（実際の星の位置・星座線に基づいて正確に再定義）
+           ===================================================================== */
+        const CONSTELLATIONS = [
+            // --- 春（4つ） ---
+            {
+                id: 'bootes',
+                name: 'うしかい座',
+                season: '春',
+                isZodiac: false,
+                // のし袋（ネクタイ）の形を正確に再現
+                points: [
+                    [125, 32],  // 0: ネクカル（頭頂）
+                    [92, 68],   // 1: ガンマ（左肩）
+                    [148, 62],  // 2: デルタ（右肩）
+                    [102, 108], // 3: イプシロン（右腰）
+                    [138, 102], // 4: ロー（左腰）
+                    [118, 152], // 5: アークトゥルス
+                    [82, 165],  // 6: エータ（ムフリッド）
+                    [155, 162]  // 7: ゼータ（足先）
+                ],
+                lines: [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[5,6],[5,7],[1,2]],
+                stars: [{ idx: 5, name: 'アークトゥルス', colorName: 'オレンジ', hex: '#FB923C', mag: '一等星' }],
+                note: '春の大三角の1つ。ネクタイ（のし袋）のような五角形の下にオレンジ色のアークトゥルスがあります。'
+            },
+            {
+                id: 'virgo',
+                name: 'おとめ座',
+                season: '春',
+                isZodiac: true,
+                // 資料に合わせた形：左上の頭〜腕、中央の腰、右下のスピカ、下に伸びる2本の足
+                points: [
+                    [82, 34],   // 0: 右上の頭（ヴィンデミアトリックス側・上端）
+                    [78, 72],   // 1: 肩（上）
+                    [58, 62],   // 2: 左上に伸びる腕の先
+                    [102, 78],  // 3: 胸・中央
+                    [126, 62],  // 4: 右上に伸びる腕の先
+                    [108, 108], // 5: 腰（ポリマ）
+                    [136, 114], // 6: 腰の右側（スピカへの分岐）
+                    [162, 134], // 7: スピカ（右下の明るい青白い星）
+                    [102, 152], // 8: 左足
+                    [126, 162], // 9: 右足
+                    [84, 164]   // 10: スカートの裾（左）
+                ],
+                lines: [
+                    [0,1],[1,3],       // 頭〜肩〜胸
+                    [1,2],             // 左腕
+                    [3,4],             // 右腕
+                    [3,5],[5,6],[6,7], // 胴体〜腰〜スピカ
+                    [5,8],[8,10],      // 左足〜裾
+                    [6,9]              // 右足
+                ],
+                stars: [{ idx: 7, name: 'スピカ', colorName: '青白', hex: '#7DD3FC', mag: '一等星' }],
+                note: '黄道12星座の1つ。春の大三角の1つで、右下に青白く輝くスピカが目印です。'
+            },
+            {
+                id: 'leo',
+                name: 'しし座',
+                season: '春',
+                isZodiac: true,
+                // ししの大鎌（？を逆にした形）と後ろの三角形を正確に再現
+                points: [
+                    [158, 48],  // 0: 頭先端
+                    [136, 38],  // 1: 頭頂
+                    [125, 58],  // 2: 首上
+                    [142, 78],  // 3: 首下（アルギエバ）
+                    [168, 92],  // 4: 胸
+                    [162, 128], // 5: レグルス（心臓）
+                    [112, 82],  // 6: 背中（ゾスマ）
+                    [62, 112],  // 7: デネボラ（尾の先）
+                    [105, 118]  // 8: 腰（シェルタン）
+                ],
+                lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[3,6],[6,7],[7,8],[8,5]],
+                stars: [
+                    { idx: 5, name: 'レグルス', colorName: '青白', hex: '#7DD3FC', mag: '一等星' },
+                    { idx: 7, name: 'デネボラ', colorName: '白', hex: '#FFFFFF', mag: '二等星' }
+                ],
+                note: '黄道12星座。クエスチョンマークを逆にした「ししの大鎌」が特徴。デネボラは二等星なので要注意！'
+            },
+            {
+                id: 'ursa_major',
+                name: 'おおぐま座',
+                season: '春',
+                isZodiac: false,
+                // 北斗七星だけでなく、クマの頭・胴体・4本の脚まで含めた全体像を再現
+                points: [
+                    [32, 72],   // 0: アルカイド（尾の先）
+                    [58, 60],   // 1: ミザール（尾の中間）
+                    [84, 66],   // 2: アリオト（尾の付け根）
+                    [108, 76],  // 3: メグレズ（ひしゃく付け根・腰）
+                    [106, 102], // 4: フェクダ（ひしゃく左下・腹部）
+                    [138, 100], // 5: メラク（ひしゃく右下・前腹部）
+                    [146, 72],  // 6: ドゥーベ（ひしゃく右上・背中）
+                    [182, 68],  // 7: 頭（ムシダ方面）
+                    [202, 80],  // 8: 鼻先
+                    [172, 102], // 9: 胸
+                    [156, 132], // 10: 前脚（タニア方面）
+                    [168, 156], // 11: 前脚先
+                    [126, 138], // 12: 後ろ脚付け根
+                    [112, 166], // 13: 後ろ脚先（左）
+                    [86, 130],  // 14: 後ろ脚（右）
+                    [72, 162]   // 15: 後ろ脚先（右）
+                ],
+                lines: [
+                    [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3], // 北斗七星（ひしゃく）
+                    [6,7],[7,8],[8,9],[9,5],                   // クマの頭〜胸
+                    [9,10],[10,11],                            // 前脚
+                    [5,12],[12,13],                            // 後ろ脚（前側）
+                    [4,14],[14,15]                             // 後ろ脚（後側）
+                ],
+                stars: [{ idx: 3, name: '北斗七星', colorName: '白', hex: '#FFFFFF', mag: '二等星' }],
+                note: 'ひしゃくの形の「北斗七星」は、おおぐま座の背中〜尾の部分にあたります。一等星はなく、主に二等星と三等星の集まりです。'
+            },
+            // --- 夏（5つ） ---
+            {
+                id: 'lyra',
+                name: 'こと座',
+                season: '夏',
+                isZodiac: false,
+                // ベガと小さな平行四辺形
+                points: [
+                    [82, 48],   // 0: ベガ
+                    [118, 62],  // 1: イプシロン
+                    [112, 92],  // 2: ゼータ
+                    [142, 85],  // 3: デルタ
+                    [138, 138], // 4: ベータ
+                    [165, 132]  // 5: ガンマ
+                ],
+                lines: [[0,1],[0,2],[1,2],[2,3],[3,5],[5,4],[4,2]],
+                stars: [{ idx: 0, name: 'ベガ', colorName: '白', hex: '#FFFFFF', mag: '一等星' }],
+                note: '夏の大三角の1つ。ベガの隣に小さな平行四辺形が並ぶ形が目印。七夕の「織姫星」です。'
+            },
+            {
+                id: 'aquila',
+                name: 'わし座',
+                season: '夏',
+                isZodiac: false,
+                // アルタイルを中心に3つの星が直線に並ぶ特徴的な形
+                points: [
+                    [105, 58],  // 0: タラゼド
+                    [120, 78],  // 1: アルタイル
+                    [135, 98],  // 2: アルシャイン
+                    [68, 108],  // 3: 左翼
+                    [172, 72],  // 4: 右翼
+                    [115, 152]  // 5: 尾
+                ],
+                lines: [[0,1],[1,2],[1,3],[1,4],[2,5]],
+                stars: [{ idx: 1, name: 'アルタイル', colorName: '白', hex: '#FFFFFF', mag: '一等星' }],
+                note: '夏の大三角の1つ。アルタイルを挟んで2つの星が一直線に並ぶのが目印。七夕の「彦星」です。'
+            },
+            {
+                id: 'cygnus',
+                name: 'はくちょう座',
+                season: '夏',
+                isZodiac: false,
+                // 綺麗な十字架（北十字）
+                points: [
+                    [120, 35],  // 0: デネブ（尾）
+                    [120, 88],  // 1: サドル（十字の交点）
+                    [120, 165], // 2: アルビレオ（くちばし）
+                    [48, 105],  // 3: 左翼の先
+                    [85, 95],   // 4: 左翼の中間
+                    [155, 82],  // 5: 右翼の中間
+                    [192, 68]   // 6: 右翼の先
+                ],
+                lines: [[0,1],[1,2],[3,4],[4,1],[1,5],[5,6]],
+                stars: [{ idx: 0, name: 'デネブ', colorName: '白', hex: '#FFFFFF', mag: '一等星' }],
+                note: '天の川の上に広がる大きな十字の形（北十字）が目印。夏の大三角の1つです。'
+            },
+            {
+                id: 'scorpius',
+                name: 'さそり座',
+                season: '夏',
+                isZodiac: true,
+                // 資料に近い3本の爪とS字カーブのしっぽ・毒針
+                points: [
+                    [174, 38],  // 0: 北の爪（グラフィアス）
+                    [184, 60],  // 1: 中の爪（ジュバ）
+                    [178, 86],  // 2: 南の爪（ピー）
+                    [146, 68],  // 3: アンタレス（心臓）
+                    [130, 88],  // 4: タウ
+                    [124, 114], // 5: イプシロン
+                    [122, 142], // 6: ゼータ
+                    [102, 162], // 7: サルガス（曲がり角）
+                    [76, 160],  // 8: イオタ
+                    [60, 144],  // 9: カッパ
+                    [64, 126],  // 10: ラムダ（毒針の付け根）
+                    [76, 120]   // 11: シャウラ（毒針）
+                ],
+                lines: [[0,3],[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11]],
+                stars: [{ idx: 3, name: 'アンタレス', colorName: '赤', hex: '#EF4444', mag: '一等星' }],
+                note: '黄道12星座。大きなS字カーブのしっぽと、心臓部分の赤い一等星アンタレスが目印！'
+            },
+            {
+                id: 'sagittarius',
+                name: 'いて座',
+                season: '夏',
+                isZodiac: true,
+                // 資料に近い形：右向きの射手（左側の弓の縦ライン＋中央の南斗六星／ティーポット＋下の足）
+                points: [
+                    [102, 42],  // 0: 上の頭（ピ）
+                    [114, 58],  // 1: 頭の下（ロー）
+                    [126, 78],  // 2: 肩・ふたの上（ラムダ）
+                    [106, 92],  // 3: 胸（ファイ）
+                    [136, 92],  // 4: 背中（シグマ・ヌンキ）
+                    [82, 108],  // 5: 弓の持ち手（メディア）
+                    [58, 114],  // 6: 弓先・矢の先端（アルナスル）
+                    [106, 128], // 7: 胴体下（エプシロン）
+                    [136, 128], // 8: 腰（ゼータ・アスケラ）
+                    [162, 116], // 9: 後ろ（タウ・持ち手右）
+                    [168, 146], // 10: 後ろ足・尻尾
+                    [78, 152],  // 11: 弓の下端
+                    [108, 162]  // 12: 前足
+                ],
+                lines: [
+                    [0,1],[1,2],[2,3],[3,4],[4,9],[9,8],[8,7],[7,3], // 頭〜胴体（南斗六星・ティーポット）
+                    [2,5],[5,6],[5,7],                               // 弓の中央〜矢
+                    [11,5],                                          // 弓の下側
+                    [7,12],                                          // 前足
+                    [8,10]                                           // 後ろ足
+                ],
+                stars: [],
+                note: '黄道12星座の1つ。南斗六星（やかん／ティーポット）のような形が特徴で、覚えるべき一等星はありません。'
+            },
+            // --- 秋（3つ） ---
+            {
+                id: 'pegasus',
+                name: 'ペガスス座',
+                season: '秋',
+                isZodiac: false,
+                // 秋の四辺形から伸びる前足・首・頭（エニフ）
+                points: [
+                    [76, 62],   // 0: 左上（アルフェラッツ＝アンドロメダと共有）
+                    [142, 62],  // 1: 右上（シェアト）
+                    [142, 126], // 2: 右下（マルカブ）
+                    [76, 126],  // 3: 左下（アルゲニブ）
+                    [174, 42],  // 4: 前足1
+                    [198, 52],  // 5: 前足1先
+                    [178, 86],  // 6: 前足2
+                    [202, 102], // 7: 前足2先
+                    [172, 148], // 8: 首
+                    [208, 158]  // 9: 頭（エニフ）
+                ],
+                lines: [[0,1],[1,2],[2,3],[3,0],[1,4],[4,5],[1,6],[6,7],[2,8],[8,9]],
+                stars: [],
+                note: '大きな正方形「秋の四辺形」が目印。一等星はありません。'
+            },
+            {
+                id: 'andromeda',
+                name: 'アンドロメダ座',
+                season: '秋',
+                isZodiac: false,
+                // アルフェラッツから2列に広がる足・腕のライン
+                points: [
+                    [46, 118],  // 0: アルフェラッツ（頭）
+                    [92, 102],  // 1: ミラク（腰）
+                    [146, 86],  // 2: アルマク（足先）
+                    [84, 68],   // 3: デルタ上の星
+                    [132, 48],  // 4: アンドロメダ銀河方面
+                    [114, 134], // 5: 下側の腕
+                    [162, 138], // 6: 下側の足先
+                    [176, 62]   // 7: 右上端
+                ],
+                lines: [[0,1],[1,2],[0,3],[3,4],[4,7],[1,5],[5,6]],
+                stars: [],
+                note: 'ペガスス座のとなりから北東に2列で伸びる星座。覚えるべき星はありません。'
+            },
+            {
+                id: 'cassiopeia',
+                name: 'カシオペア座',
+                season: '秋',
+                isZodiac: false,
+                // 実際の左右の角度・距離バランスを再現したW字
+                points: [
+                    [45, 72],   // 0: ベータ（カフ）
+                    [78, 128],  // 1: アルファ（シェダル）
+                    [115, 98],  // 2: ガンマ
+                    [152, 132], // 3: デルタ
+                    [192, 68]   // 4: イプシロン
+                ],
+                lines: [[0,1],[1,2],[2,3],[3,4]],
+                stars: [],
+                note: 'W（またはM）の形が目印。北極星を探す手がかりとして重要です。'
+            },
+            // --- 冬（6つ） ---
+            {
+                id: 'orion',
+                name: 'オリオン座',
+                season: '冬',
+                isZodiac: false,
+                // 砂時計型＋三つ星（角度・距離を正確に再現）
+                points: [
+                    [82, 48],   // 0: ベテルギウス（左肩）
+                    [148, 58],  // 1: ベラトリックス（右肩）
+                    [102, 104], // 2: アルニタク（三つ星左）
+                    [118, 102], // 3: アルニラム（三つ星中）
+                    [134, 99],  // 4: ミンタカ（三つ星右）
+                    [88, 158],  // 5: サイフ（左足）
+                    [158, 152]  // 6: リゲル（右足）
+                ],
+                lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]],
+                stars: [
+                    { idx: 0, name: 'ベテルギウス', colorName: '赤', hex: '#EF4444', mag: '一等星' },
+                    { idx: 6, name: 'リゲル', colorName: '青白', hex: '#7DD3FC', mag: '一等星' }
+                ],
+                note: '冬の星座の王様！赤いベテルギウスと青白いリゲルの色の違いは超頻出。'
+            },
+            {
+                id: 'canis_major',
+                name: 'おおいぬ座',
+                season: '冬',
+                isZodiac: false,
+                // 頭（犬の顔の三角形）＋首元のシリウス＋前足＋胴体＋後ろ脚＋しっぽ
+                points: [
+                    [124, 34],  // 0: 頭の上（三角形の頂点）
+                    [106, 56],  // 1: 鼻先（三角形の左）
+                    [138, 56],  // 2: 後頭部・首（三角形の右）
+                    [122, 74],  // 3: シリウス（首元・胸）
+                    [154, 96],  // 4: 前足（ミルザム）
+                    [108, 120], // 5: 胴体（ウェゼン）
+                    [82, 162],  // 6: 後ろ脚（アルドラ）
+                    [118, 160], // 7: 後ろ脚（もう一方）
+                    [62, 134]   // 8: しっぽの先
+                ],
+                lines: [
+                    [0,1],[1,2],[2,0], // 犬の顔の三角形
+                    [2,3],[1,3],       // 顔〜シリウス
+                    [3,4],             // 前足
+                    [3,5],[5,6],[5,7], // 胴体〜後ろ脚
+                    [5,8]              // しっぽ
+                ],
+                stars: [{ idx: 3, name: 'シリウス', colorName: '白', hex: '#FFFFFF', mag: '一等星' }],
+                note: '冬の大三角の1つ。犬の顔の三角形の下に、全天で最も明るく輝く白い一等星シリウスがあります。'
+            },
+            {
+                id: 'canis_minor',
+                name: 'こいぬ座',
+                season: '冬',
+                isZodiac: false,
+                // プロキオンとゴメイサの2星
+                points: [
+                    [102, 132], // 0: プロキオン
+                    [138, 68]   // 1: ゴメイサ
+                ],
+                lines: [[0,1]],
+                stars: [{ idx: 0, name: 'プロキオン', colorName: '黄色', hex: '#FDE047', mag: '一等星' }],
+                note: '冬の大三角と冬のダイヤモンドの1つ。星2つだけのシンプルな形です。'
+            },
+            {
+                id: 'auriga',
+                name: 'ぎょしゃ座',
+                season: '冬',
+                isZodiac: false,
+                // 実際の縦長の五角形
+                points: [
+                    [115, 32],  // 0: カペラ
+                    [165, 65],  // 1: メンカリナン
+                    [162, 125], // 2: シータ
+                    [118, 162], // 3: エルナト（おうし座と共有）
+                    [72, 112]   // 4: イオタ
+                ],
+                lines: [[0,1],[1,2],[2,3],[3,4],[4,0]],
+                stars: [{ idx: 0, name: 'カペラ', colorName: '黄色', hex: '#FDE047', mag: '一等星' }],
+                note: '綺麗な五角形の形。冬のダイヤモンドをつくる黄色い一等星カペラが目印です。'
+            },
+            {
+                id: 'taurus',
+                name: 'おうし座',
+                season: '冬',
+                isZodiac: true,
+                // 資料に合わせたV字形の顔（アルデバランが目）＋左上に伸びる2本の長い角＋右下の前脚
+                points: [
+                    [62, 34],   // 0: 上の角の先（エルナト）
+                    [102, 66],  // 1: 上の角の中間
+                    [134, 86],  // 2: アルデバラン（V字左上・牛の目）
+                    [116, 102], // 3: V字の右上
+                    [102, 114], // 4: V字の頂点（鼻先）
+                    [118, 92],  // 5: V字の右下
+                    [44, 74],   // 6: 下の角の先（ゼータ）
+                    [84, 88],   // 7: 下の角の中間
+                    [168, 122], // 8: 首・胸
+                    [194, 152], // 9: 前脚（右）
+                    [146, 158]  // 10: 前脚（左）
+                ],
+                lines: [
+                    [0,1],[1,2],         // 上の角〜アルデバラン
+                    [6,7],[7,3],         // 下の角〜V字
+                    [2,5],[5,4],[4,3],[3,2], // V字形の顔
+                    [2,8],[8,9],[8,10]   // 胴体〜前脚
+                ],
+                stars: [{ idx: 2, name: 'アルデバラン', colorName: 'オレンジ', hex: '#FB923C', mag: '一等星' }],
+                note: '黄道12星座。V字形の顔の先にオレンジ色のアルデバランがあり、そこから2本の角が長く伸びます。'
+            },
+            {
+                id: 'gemini',
+                name: 'ふたご座',
+                season: '冬',
+                isZodiac: true,
+                // ポルックスを左側、カストルを右側に配置した2人が並ぶ形
+                points: [
+                    [92, 42],   // 0: ポルックス（左・弟の頭）
+                    [146, 48],  // 1: カストル（右・兄の頭）
+                    [84, 92],   // 2: 左の胴体
+                    [150, 96],  // 3: 右の胴体
+                    [66, 144],  // 4: 左の人の右足
+                    [100, 158], // 5: 左の人の左足
+                    [134, 148], // 6: 右の人の右足
+                    [168, 158]  // 7: 右の人の左足
+                ],
+                lines: [[0,1],[0,2],[1,3],[2,3],[2,4],[2,5],[3,6],[3,7]],
+                stars: [{ idx: 0, name: 'ポルックス', colorName: 'オレンジ', hex: '#FB923C', mag: '一等星' }],
+                note: '黄道12星座。2人の頭が並んだ長方形に近い形で、左側のオレンジ色のポルックスが一等星です。'
+            }
+        ];
+
+        const DIAMOND_STARS = {
+            betelgeuse: { name: 'ベテルギウス', constellation: 'オリオン座', color: '赤色', colorClass: 'text-red-400', mag: '一等星', tip: '冬の大三角をつくる星ですが、「冬のダイヤモンド（冬の大六角）」の外周には含まれない引っ掛け問題で超頻出です！' },
+            capella: { name: 'カペラ', constellation: 'ぎょしゃ座', color: '黄色', colorClass: 'text-yellow-300', mag: '一等星', tip: '冬のダイヤモンドの頂点。プロキオンと同じ「黄色」の一等星ペアとして覚えておきましょう。' },
+            pollux: { name: 'ポルックス', constellation: 'ふたご座', color: 'オレンジ色', colorClass: 'text-orange-400', mag: '一等星', tip: '黄道12星座の1つ。アルデバランと同じ「オレンジ色」の一等星です。' },
+            procyon: { name: 'プロキオン', constellation: 'こいぬ座', color: '黄色', colorClass: 'text-yellow-300', mag: '一等星', tip: '冬の大三角と冬のダイヤモンドの両方に含まれます。カペラと同じ「黄色」です。' },
+            sirius: { name: 'シリウス', constellation: 'おおいぬ座', color: '白色', colorClass: 'text-white', mag: '一等星', tip: '全天で最も明るい恒星。冬の大三角と冬のダイヤモンドの両方に含まれます。' },
+            rigel: { name: 'リゲル', constellation: 'オリオン座', color: '青白色', colorClass: 'text-sky-300', mag: '一等星', tip: 'オリオン座の右足側で青白く輝く一等星。赤いベテルギウスとセットで覚えましょう。' },
+            aldebaran: { name: 'アルデバラン', constellation: 'おうし座', color: 'オレンジ色', colorClass: 'text-orange-400', mag: '一等星', tip: '黄道12星座の1つ。V字形のおうし座の顔の目に当たる部分です。' }
+        };
+
+        /* =====================================================================
+           2. 初期化・背景星空生成
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            createStarfield();
+            renderEncyclopedia('all');
+        });
+
+        function createStarfield() {
+            const container = document.getElementById('starfield');
+            const starCount = 60;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random() * 2 + 1;
+                star.className = 'absolute rounded-full bg-white star-twinkle';
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.opacity = Math.random() * 0.7 + 0.2;
+                container.appendChild(star);
+            }
+        }
+
+        /* =====================================================================
+           3. タブ切り替え
+           ===================================================================== */
+        function switchTab(tab) {
+            const tabs = ['quiz', 'diamond', 'encyclopedia'];
+            tabs.forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-indigo-600 text-white shadow-lg shadow-indigo-500/30';
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700';
+                }
+            });
+        }
+
+        /* =====================================================================
+           4. SVG描画ユーティリティ
+           ===================================================================== */
+        function drawConstellationSVG(svgElement, constellation, options = {}) {
+            const { highlightStarIdx = null, showStarColors = false } = options;
+            let html = '';
+
+            // 線を描画
+            constellation.lines.forEach(([a, b]) => {
+                const p1 = constellation.points[a];
+                const p2 = constellation.points[b];
+                html += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#64748B" stroke-width="2" stroke-linecap="round" opacity="0.85"/>`;
+            });
+
+            // 星を描画
+            constellation.points.forEach(([x, y], idx) => {
+                const starInfo = constellation.stars.find(s => s.idx === idx);
+                let fill = '#E2E8F0';
+                let r = 3.5;
+
+                if (starInfo && (showStarColors || idx === highlightStarIdx)) {
+                    fill = starInfo.hex;
+                    r = 6;
+                } else if (starInfo) {
+                    r = 5;
+                }
+
+                // ターゲット強調アニメーション
+                if (idx === highlightStarIdx) {
+                    html += `<circle cx="${x}" cy="${y}" class="target-pulse" />`;
+                }
+
+                html += `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" />`;
+            });
+
+            svgElement.innerHTML = html;
+        }
+
+        /* =====================================================================
+           5. クイズロジック
+           ===================================================================== */
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let score = 0;
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function startQuiz(mode) {
+            currentQuiz = generateQuestions(mode);
+            currentIndex = 0;
+            score = 0;
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+
+            showQuestion();
+        }
+
+        function showStartScreen() {
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start').classList.remove('hidden');
+        }
+
+        function generateQuestions(mode) {
+            const questions = [];
+            let pool = [...CONSTELLATIONS];
+            if (mode === 'zodiac') pool = pool.filter(c => c.isZodiac);
+
+            const picked = shuffle(pool).slice(0, Math.min(10, pool.length));
+
+            picked.forEach(c => {
+                // 星の名前・色クイズを出せる場合
+                const canAskStar = c.stars.length > 0 && (mode === 'star' || (mode === 'all' && Math.random() > 0.45));
+
+                if (canAskStar) {
+                    const targetStar = c.stars[Math.floor(Math.random() * c.stars.length)];
+                    const allStars = CONSTELLATIONS.flatMap(con => con.stars.map(s => `${s.name}（${s.colorName}）`));
+                    const correct = `${targetStar.name}（${targetStar.colorName}）`;
+                    const distractors = shuffle(allStars.filter(s => s !== correct)).slice(0, 3);
+
+                    questions.push({
+                        constellation: c,
+                        question: `図の「${c.name}」で光っている星の名前と色の組み合わせは？`,
+                        badge: `${c.season}の星座`,
+                        highlightStarIdx: targetStar.idx,
+                        showStarColors: true,
+                        options: shuffle([correct, ...distractors]),
+                        correct,
+                        explanation: `${c.name}のこの星は「${targetStar.name}」で、色は「${targetStar.colorName}」、明るさは「${targetStar.mag}」です。${c.note}`
+                    });
+                } else {
+                    // 星座の形クイズ
+                    const allNames = CONSTELLATIONS.map(con => con.name);
+                    const distractors = shuffle(allNames.filter(n => n !== c.name)).slice(0, 3);
+
+                    questions.push({
+                        constellation: c,
+                        question: `この星座は何座ですか？`,
+                        badge: c.isZodiac ? `ヒント：黄道12星座（${c.season}）` : `ヒント：${c.season}の星座`,
+                        highlightStarIdx: null,
+                        showStarColors: true,
+                        options: shuffle([c.name, ...distractors]),
+                        correct: c.name,
+                        explanation: `正解は「${c.name}（${c.season}）」です。${c.note}`
+                    });
+                }
+            });
+
+            return questions;
+        }
+
+        function showQuestion() {
+            const q = currentQuiz[currentIndex];
+            document.getElementById('quiz-progress-text').textContent = `問題 ${currentIndex + 1} / ${currentQuiz.length}`;
+            document.getElementById('quiz-score-text').textContent = `正解: ${score}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / currentQuiz.length) * 100}%`;
+
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-badge').textContent = q.badge;
+
+            drawConstellationSVG(document.getElementById('quiz-svg'), q.constellation, {
+                highlightStarIdx: q.highlightStarIdx,
+                showStarColors: q.showStarColors
+            });
+
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full p-3.5 rounded-xl font-bold text-sm sm:text-base bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left transition-all active:scale-95';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(btn, opt, q);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('quiz-explanation').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(btn, selected, q) {
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const isCorrect = selected === q.correct;
+            const expBox = document.getElementById('quiz-explanation');
+            const expTitle = document.getElementById('quiz-exp-title');
+            const expBody = document.getElementById('quiz-exp-body');
+
+            if (isCorrect) {
+                score++;
+                btn.className = 'option-btn w-full p-3.5 rounded-xl font-bold text-sm sm:text-base bg-emerald-600/30 border-2 border-emerald-400 text-emerald-200 text-left';
+                expBox.className = 'rounded-xl p-4 mb-4 border bg-emerald-950/60 border-emerald-500/50';
+                expTitle.innerHTML = '⭕ 正解！';
+                expTitle.className = 'font-bold text-base mb-1 text-emerald-300';
+            } else {
+                btn.className = 'option-btn w-full p-3.5 rounded-xl font-bold text-sm sm:text-base bg-rose-600/30 border-2 border-rose-400 text-rose-200 text-left';
+                allBtns.forEach(b => {
+                    if (b.textContent === q.correct) {
+                        b.className = 'option-btn w-full p-3.5 rounded-xl font-bold text-sm sm:text-base bg-emerald-600/30 border-2 border-emerald-400 text-emerald-200 text-left';
+                    }
+                });
+                expBox.className = 'rounded-xl p-4 mb-4 border bg-rose-950/60 border-rose-500/50';
+                expTitle.innerHTML = `❌ 残念！正解は「${q.correct}」`;
+                expTitle.className = 'font-bold text-base mb-1 text-rose-300';
+            }
+
+            expBody.textContent = q.explanation;
+            expBox.classList.remove('hidden');
+            document.getElementById('quiz-score-text').textContent = `正解: ${score}`;
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentIndex + 1 === currentQuiz.length ? '結果を見る 🏆' : '次の問題へ →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuiz.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('result-score').textContent = `${score} / ${currentQuiz.length}`;
+            const rate = score / currentQuiz.length;
+            let emoji = '🌟';
+            let msg = 'ナイスチャレンジ！図鑑で星座の形を復習してもっと得意にしよう！';
+            if (rate === 1) {
+                emoji = '🏆';
+                msg = 'パーフェクト！中学受験の星スペシャルはもう完璧ですね！';
+            } else if (rate >= 0.8) {
+                emoji = '🎉';
+                msg = '素晴らしい成績です！色や二等星の引っ掛けにも気をつけて全問正解を目指そう！';
+            }
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-message').textContent = msg;
+        }
+
+        /* =====================================================================
+           6. 冬のダイヤモンド詳細表示
+           ===================================================================== */
+        function selectDiamondStar(id) {
+            const info = DIAMOND_STARS[id];
+            if (!info) return;
+            document.getElementById('diamond-info').innerHTML = `
+                <div class="text-xs font-bold text-indigo-300 mb-1">選択中の星</div>
+                <h3 class="text-2xl font-bold text-white mb-2">${info.name}</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                        <span class="text-slate-400">星座</span>
+                        <span class="font-bold">${info.constellation}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                        <span class="text-slate-400">色</span>
+                        <span class="font-bold ${info.colorClass}">${info.color}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-1.5">
+                        <span class="text-slate-400">等級</span>
+                        <span class="font-bold">${info.mag}</span>
+                    </div>
+                    <div class="pt-1 text-slate-300 text-xs leading-relaxed">
+                        💡 <strong>受験ポイント：</strong>${info.tip}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           7. 図鑑セクション描画
+           ===================================================================== */
+        function renderEncyclopedia(season) {
+            // フィルターボタン見た目更新
+            document.querySelectorAll('.enc-filter').forEach(btn => {
+                if (btn.dataset.season === season) {
+                    btn.className = 'enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow';
+                } else {
+                    btn.className = 'enc-filter px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700';
+                }
+            });
+
+            const grid = document.getElementById('encyclopedia-grid');
+            grid.innerHTML = '';
+
+            const list = season === 'all' ? CONSTELLATIONS : CONSTELLATIONS.filter(c => c.season === season);
+
+            list.forEach(c => {
+                const seasonColor = c.season === '春' ? 'bg-pink-500/20 text-pink-300 border-pink-400/30'
+                    : c.season === '夏' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+                    : c.season === '秋' ? 'bg-amber-500/20 text-amber-300 border-amber-400/30'
+                    : 'bg-sky-500/20 text-sky-300 border-sky-400/30';
+
+                const starsHtml = c.stars.length > 0
+                    ? c.stars.map(s => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 text-xs border border-slate-700"><span class="w-2 h-2 rounded-full" style="background:${s.hex}"></span>${s.name}（${s.colorName}・${s.mag}）</span>`).join(' ')
+                    : '<span class="text-xs text-slate-500">覚えるべき星はなし</span>';
+
+                const card = document.createElement('div');
+                card.className = 'glass-panel rounded-2xl p-4 flex flex-col';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-base text-white">${c.name}</h3>
+                        <div class="flex gap-1">
+                            ${c.isZodiac ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">黄道12星座</span>' : ''}
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${seasonColor}">${c.season}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#070B19] rounded-xl border border-slate-800 p-2 mb-3 flex justify-center">
+                        <svg viewBox="0 0 240 200" class="w-full h-36" id="enc-svg-${c.id}"></svg>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-2">${starsHtml}</div>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-auto">${c.note}</p>
+                `;
+                grid.appendChild(card);
+
+                drawConstellationSVG(document.getElementById(`enc-svg-${c.id}`), c, { showStarColors: true });
+            });
+        }
+    </script>
+</body>
+</html>
